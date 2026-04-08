@@ -3,50 +3,63 @@ import { ArrowDown } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="min-h-screen bg-gradient-to-br from-primary via-primary to-primary/90 flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Decorative elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    <section className="min-h-screen bg-invert flex items-center justify-center relative overflow-hidden">
+      {/* Grid lines */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04]">
+        <div className="absolute top-1/4 left-0 right-0 h-px bg-invert"></div>
+        <div className="absolute top-3/4 left-0 right-0 h-px bg-invert"></div>
+        <div className="absolute left-1/4 top-0 bottom-0 w-px bg-invert"></div>
+        <div className="absolute right-1/4 top-0 bottom-0 w-px bg-invert"></div>
+      </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Left side - Text */}
-          <div className="text-white">
-            <div className="mb-6 inline-block">
-              <span className="text-accent text-sm font-semibold tracking-widest">WELCOME TO MY PORTFOLIO</span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 leading-tight">
-              Capturing Human <span className="text-accent">Moments</span>
-            </h1>
-            <p className="text-lg text-white/80 mb-8 leading-relaxed max-w-lg">
-              I specialize in portrait and people photography, capturing the essence and emotions that make each person unique. Let me tell your story through the lens.
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full py-32 relative z-10">
+        <div className="grid md:grid-cols-5 gap-12 items-center">
+          {/* Left — 3 cols */}
+          <div className="md:col-span-3 text-invert">
+            <p className="text-[10px] font-medium tracking-[0.3em] uppercase text-invert/30 mb-10">
+              Portrait & People Photography
             </p>
-            <div className="flex gap-4">
-              <a href="#portfolio" className="bg-accent text-primary px-8 py-3 rounded font-semibold hover:bg-accent/90 transition">
+            <h1 className="text-[clamp(3rem,8vw,6rem)] font-serif font-normal leading-[1.0] mb-10 tracking-tight">
+              Capturing<br />
+              Human<br />
+              <em className="not-italic text-invert/30">Moments</em>
+            </h1>
+            <p className="text-sm text-invert/50 mb-10 leading-relaxed max-w-sm font-light">
+              Specializing in portraits and people photography — capturing essence and emotions that make each person unique.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="#portfolio"
+                className="inline-block bg-invert text-invert px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase border border-invert/20 hover:border-invert/40 transition text-center"
+                style={{ background: 'var(--invert-text)', color: 'var(--invert-bg)' }}>
                 View Portfolio
               </a>
-              <a href="#contact" className="border-2 border-accent text-accent px-8 py-3 rounded font-semibold hover:bg-accent/10 transition">
+              <a href="#contact"
+                className="inline-block border border-invert/20 text-invert/50 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase hover:border-invert/50 hover:text-invert/80 transition text-center">
                 Get in Touch
               </a>
             </div>
           </div>
 
-          {/* Right side - Image placeholder */}
-          <div className="relative h-96 md:h-full min-h-96">
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center overflow-hidden">
-              <div className="text-center text-white/40">
-                <div className="w-32 h-32 border-2 border-white/20 rounded-lg flex items-center justify-center mb-4">
-                  <span className="font-serif text-lg">Featured Image</span>
+          {/* Right — 2 cols, decorative */}
+          <div className="hidden md:flex md:col-span-2 items-center justify-center">
+            <div className="relative w-full max-w-[260px]">
+              <div className="aspect-[3/4] border border-invert/10 relative">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="font-serif text-[8rem] leading-none text-invert/5 select-none">P</span>
                 </div>
+                <div className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-invert/25"></div>
+                <div className="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-invert/25"></div>
+                <div className="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-invert/25"></div>
+                <div className="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-invert/25"></div>
+                <div className="absolute -bottom-3 -right-3 w-full h-full border border-invert/5"></div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ArrowDown className="text-accent" size={24} />
-        </div>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <ArrowDown className="text-invert/20" size={18} />
       </div>
     </section>
   );

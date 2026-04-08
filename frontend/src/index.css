@@ -2,35 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:        #ffffff;
+  --bg-2:      #f5f5f5;
+  --surface:   #efefef;
+  --border:    #e0e0e0;
+  --text:      #0a0a0a;
+  --text-2:    #555555;
+  --text-3:    #999999;
+  --invert-bg: #0a0a0a;
+  --invert-text: #ffffff;
 }
 
-html {
-  scroll-behavior: smooth;
+.dark {
+  --bg:        #0a0a0a;
+  --bg-2:      #111111;
+  --surface:   #1a1a1a;
+  --border:    #2a2a2a;
+  --text:      #f0f0f0;
+  --text-2:    #a0a0a0;
+  --text-3:    #606060;
+  --invert-bg: #f0f0f0;
+  --invert-text: #0a0a0a;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #f5f5f5;
-  color: #1a1a1a;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Georgia', serif;
-  font-weight: 600;
-  line-height: 1.2;
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  line-height: 1.1;
 }
 
-a {
-  transition: all 0.3s ease;
-}
+a { transition: all 0.15s ease; }
+img { max-width: 100%; height: auto; display: block; }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--text-3); border-radius: 2px; }
+
+/* Utility classes using CSS vars */
+.bg-theme      { background-color: var(--bg); }
+.bg-theme-2    { background-color: var(--bg-2); }
+.bg-surface    { background-color: var(--surface); }
+.border-theme  { border-color: var(--border); }
+.text-theme    { color: var(--text); }
+.text-theme-2  { color: var(--text-2); }
+.text-theme-3  { color: var(--text-3); }
+.bg-invert     { background-color: var(--invert-bg); }
+.text-invert   { color: var(--invert-text); }

@@ -1,45 +1,98 @@
 import React from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 
-export default function Header() {
-  const [isOpen, setIsOpen] = React.useState(false);
+export default function Header({ dark, toggleDark }) {
+  const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+
+  const links = ['Portfolio', 'About', 'Contact'];
+
+  const navBase = scrolled
+    ? 'bg-theme border-b border-theme'
+    : 'bg-transparent border-b border-transparent';
+
+  const textColor = scrolled ? 'text-theme' : 'text-white';
+  const mutedColor = scrolled ? 'text-theme-2 hover:text-theme' : 'text-white/60 hover:text-white';
 
   return (
-    <header className="fixed top-0 w-full bg-secondary/95 backdrop-blur-sm shadow-sm z-50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-serif text-lg font-bold">
-            P
+    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBase} ${scrolled ? 'py-3' : 'py-5'}`}>
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        {/* Logo */}
+        <a href="#" className="flex items-center gap-3">
+          <div className="w-7 h-7 bg-invert flex items-center justify-center flex-shrink-0">
+            <span className="text-invert font-serif text-xs font-bold">P</span>
           </div>
-          <span className="font-serif text-xl font-bold text-primary hidden sm:block">Photography</span>
-        </div>
+          <span className={`font-serif text-sm font-bold tracking-wide hidden sm:block ${textColor} transition-colors`}>
+            Photography
+          </span>
+        </a>
 
-        {/* Mobile menu button */}
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 hover:bg-primary/10 rounded-lg transition"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-
-        {/* Desktop navigation */}
-        <ul className="hidden md:flex gap-8 items-center">
-          <li><a href="#portfolio" className="text-primary hover:text-accent font-medium">Portfolio</a></li>
-          <li><a href="#about" className="text-primary hover:text-accent font-medium">About</a></li>
-          <li><a href="#contact" className="text-primary hover:text-accent font-medium">Contact</a></li>
+        {/* Desktop nav */}
+        <ul className="hidden md:flex items-center gap-10">
+          {links.map(l => (
+            <li key={l}>
+              <a href={`#${l.toLowerCase()}`}
+                className={`text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${mutedColor}`}>
+                {l}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        {/* Mobile navigation */}
-        {isOpen && (
-          <div className="absolute top-full left-0 right-0 bg-secondary border-t border-primary/10 md:hidden">
-            <ul className="flex flex-col gap-4 p-4">
-              <li><a href="#portfolio" className="text-primary hover:text-accent font-medium" onClick={() => setIsOpen(false)}>Portfolio</a></li>
-              <li><a href="#about" className="text-primary hover:text-accent font-medium" onClick={() => setIsOpen(false)}>About</a></li>
-              <li><a href="#contact" className="text-primary hover:text-accent font-medium" onClick={() => setIsOpen(false)}>Contact</a></li>
-            </ul>
-          </div>
-        )}
+        {/* Right controls */}
+        <div className="flex items-center gap-3">
+          {/* Theme toggle */}
+          <button onClick={toggleDark}
+            className={`w-8 h-8 flex items-center justify-center transition-colors ${mutedColor}`}
+            title={dark ? 'Light mode' : 'Dark mode'}>
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          {/* Book CTA — desktop */}
+          <a href="#contact"
+            className={`hidden md:block text-[11px] font-medium tracking-[0.2em] uppercase px-5 py-2.5 border transition-all ${
+              scrolled
+                ? 'border-theme text-theme hover:bg-invert hover:text-invert hover:border-invert'
+                : 'border-white/40 text-white/80 hover:border-white hover:text-white'
+            }`}>
+            Book
+          </a>
+
+          {/* Mobile menu btn */}
+          <button onClick={() => setOpen(!open)} className={`md:hidden transition-colors ${textColor}`}>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="md:hidden bg-theme border-t border-theme">
+          <ul className="max-w-6xl mx-auto px-4 py-2 flex flex-col">
+            {links.map(l => (
+              <li key={l}>
+                <a href={`#${l.toLowerCase()}`}
+                  onClick={() => setOpen(false)}
+                  className="block py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-theme-2 hover:text-theme border-b border-theme last:border-0 transition-colors">
+                  {l}
+                </a>
+              </li>
+            ))}
+            <li className="py-4">
+              <a href="#contact" onClick={() => setOpen(false)}
+                className="block py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-center border border-theme text-theme hover:bg-invert hover:text-invert hover:border-invert transition-all">
+                Book Now
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

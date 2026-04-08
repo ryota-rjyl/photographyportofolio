@@ -1,205 +1,111 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 
 export default function Contact() {
-  const [formData, setFormData] = React.useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
-  });
+  const [form, setForm] = React.useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [status, setStatus] = React.useState('idle');
 
-  const [submitted, setSubmitted] = React.useState(false);
+  const handleChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Here you would typically send the form data to a server
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => setSubmitted(false), 5000);
+    setStatus('loading');
+    try {
+      const res = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus('success');
+        setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 6000);
+      } else { setStatus('error'); setTimeout(() => setStatus('idle'), 4000); }
+    } catch { setStatus('error'); setTimeout(() => setStatus('idle'), 4000); }
   };
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'hello@photography.com',
-      link: 'mailto:hello@photography.com'
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'New York, USA',
-      link: '#'
-    },
+    { icon: Mail, label: 'Email', value: 'hello@photography.com', href: 'mailto:hello@photography.com' },
+    { icon: Phone, label: 'Phone', value: '+1 (555) 123-4567', href: 'tel:+15551234567' },
+    { icon: MapPin, label: 'Location', value: 'New York, USA', href: '#' },
   ];
 
+  const inputClass = "w-full px-0 py-3 bg-transparent border-0 border-b border-theme text-theme text-sm placeholder:text-theme-3 focus:outline-none focus:border-theme-2 transition-colors font-light";
+
   return (
-    <section id="contact" className="py-20 bg-secondary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4">Let's Connect</h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            Ready to book your session or discuss a project? I'd love to hear from you.
-          </p>
+    <section id="contact" className="py-24 bg-theme">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="mb-16">
+          <p className="text-[10px] font-medium tracking-[0.3em] uppercase text-theme-3 mb-3">Contact</p>
+          <h2 className="text-4xl sm:text-5xl font-serif text-theme">Let's Connect</h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact information */}
+        <div className="grid md:grid-cols-2 gap-16">
+          {/* Left */}
           <div>
-            <h3 className="text-2xl font-serif font-bold text-primary mb-8">Get In Touch</h3>
-            
-            <div className="space-y-6 mb-8">
-              {contactInfo.map((info, index) => (
-                <a
-                  key={index}
-                  href={info.link}
-                  className="flex items-start gap-4 group"
-                >
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition">
-                    <info.icon className="text-accent" size={20} />
+            <p className="text-theme-2 text-sm leading-relaxed mb-12 max-w-xs font-light">
+              Ready to book your session or discuss a project? I'd love to hear from you.
+            </p>
+            <div className="space-y-8 mb-12">
+              {contactInfo.map(info => (
+                <a key={info.label} href={info.href} className="flex items-center gap-5 group">
+                  <div className="w-9 h-9 border border-theme flex items-center justify-center flex-shrink-0 group-hover:bg-invert group-hover:border-invert transition-all">
+                    <info.icon size={14} className="text-theme-3 group-hover:text-invert transition-colors" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted font-semibold">{info.label}</p>
-                    <p className="text-primary font-medium group-hover:text-accent transition">{info.value}</p>
+                    <p className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 mb-0.5">{info.label}</p>
+                    <p className="text-theme text-sm font-medium group-hover:text-theme-2 transition-colors">{info.value}</p>
                   </div>
                 </a>
               ))}
             </div>
-
-            <div className="pt-8 border-t border-primary/10">
-              <h4 className="text-lg font-serif font-bold text-primary mb-4">Follow Me</h4>
-              <div className="flex gap-4">
-                {['Instagram', 'Facebook', 'Twitter'].map((social, index) => (
-                  <a
-                    key={index}
-                    href="#"
-                    className="w-10 h-10 bg-primary text-secondary rounded-lg flex items-center justify-center hover:bg-accent transition font-medium text-sm"
-                  >
-                    {social[0]}
+            <div>
+              <p className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 mb-4">Follow</p>
+              <div className="flex gap-2">
+                {['IG', 'FB', 'TW'].map(s => (
+                  <a key={s} href="#"
+                    className="w-9 h-9 border border-theme flex items-center justify-center text-[10px] font-mono text-theme-3 hover:bg-invert hover:text-invert hover:border-invert transition-all">
+                    {s}
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Contact form */}
-          <div>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-primary mb-2">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:border-accent transition text-primary"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-primary mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:border-accent transition text-primary"
-                    placeholder="your@email.com"
-                  />
-                </div>
-              </div>
-
+          {/* Right — form */}
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="grid sm:grid-cols-2 gap-8">
               <div>
-                <label htmlFor="phone" className="block text-sm font-semibold text-primary mb-2">
-                  Phone (Optional)
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:border-accent transition text-primary"
-                  placeholder="Your phone number"
-                />
+                <label className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 block mb-1">Name *</label>
+                <input type="text" name="name" value={form.name} onChange={handleChange} required className={inputClass} placeholder="Your name" />
               </div>
-
               <div>
-                <label htmlFor="subject" className="block text-sm font-semibold text-primary mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:border-accent transition text-primary"
-                  placeholder="What's this about?"
-                />
+                <label className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 block mb-1">Email *</label>
+                <input type="email" name="email" value={form.email} onChange={handleChange} required className={inputClass} placeholder="your@email.com" />
               </div>
-
+            </div>
+            <div className="grid sm:grid-cols-2 gap-8">
               <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-primary mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  className="w-full px-4 py-3 bg-white border border-primary/10 rounded-lg focus:outline-none focus:border-accent transition text-primary resize-none"
-                  placeholder="Tell me more about your project..."
-                />
+                <label className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 block mb-1">Phone</label>
+                <input type="tel" name="phone" value={form.phone} onChange={handleChange} className={inputClass} placeholder="Optional" />
               </div>
-
-              <button
-                type="submit"
-                className="w-full bg-primary text-secondary px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition flex items-center justify-center gap-2"
-              >
-                <Send size={18} />
-                Send Message
-              </button>
-
-              {submitted && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-green-700 text-center">
-                  Thank you! Your message has been sent successfully.
-                </div>
-              )}
-            </form>
-          </div>
+              <div>
+                <label className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 block mb-1">Subject *</label>
+                <input type="text" name="subject" value={form.subject} onChange={handleChange} required className={inputClass} placeholder="Session type?" />
+              </div>
+            </div>
+            <div>
+              <label className="text-[9px] font-medium tracking-[0.2em] uppercase text-theme-3 block mb-1">Message *</label>
+              <textarea name="message" value={form.message} onChange={handleChange} required rows="4"
+                className="w-full px-0 py-3 bg-transparent border-0 border-b border-theme text-theme text-sm placeholder:text-theme-3 focus:outline-none focus:border-theme-2 transition-colors resize-none font-light"
+                placeholder="Tell me about your project..." />
+            </div>
+            <button type="submit" disabled={status === 'loading'}
+              className="flex items-center gap-3 bg-invert text-invert px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase hover:opacity-85 transition disabled:opacity-40">
+              {status === 'loading' ? 'Sending...' : <><span>Send Message</span><ArrowRight size={13} /></>}
+            </button>
+            {status === 'success' && <p className="text-[11px] tracking-wide text-theme-2 border-l-2 border-theme-2 pl-3">Message sent. I'll be in touch soon.</p>}
+            {status === 'error' && <p className="text-[11px] tracking-wide text-red-500 border-l-2 border-red-500 pl-3">Something went wrong. Please try again.</p>}
+          </form>
         </div>
       </div>
     </section>

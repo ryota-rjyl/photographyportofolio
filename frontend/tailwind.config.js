@@ -1,24 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  darkMode: 'class',
   theme: {
     extend: {
-      colors: {
-        primary: '#1a1a1a',
-        secondary: '#f5f5f5',
-        accent: '#d4a574',
-        muted: '#8b8b8b',
-      },
       fontFamily: {
-        serif: ['Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+        mono: ['"DM Mono"', 'monospace'],
       },
-      spacing: {
-        section: '6rem',
-      }
     },
   },
   plugins: [],
